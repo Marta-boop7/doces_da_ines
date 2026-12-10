@@ -1,0 +1,27 @@
+COMO ATIVAR OS DEPOIMENTOS (opção A, Firebase, grátis)
+
+1. Entre em https://console.firebase.google.com com a sua conta Google e crie um projeto (ex.: doces-da-ines).
+2. No menu: Build > Firestore Database > Create database. Escolha "Production mode" e uma localização.
+3. Separador "Rules": apague tudo, cole as regras abaixo e clique Publish.
+4. Engrenagem > Project settings > "Your apps" > ícone </> (Web). Registe a app. Copie "apiKey" e "projectId".
+5. Abra o ficheiro extras.js e preencha na linha  var CFG={projectId:'',apiKey:''};  por exemplo  {projectId:'doces-da-ines',apiKey:'AIza...'}.
+6. Publique o site de novo.
+
+APROVAR UM DEPOIMENTO: no Firestore, abra a coleção "depoimentos", clique no depoimento e mude o campo  aprovado  de false para true. Só os aprovados aparecem no site. Para apagar, apague o documento.
+
+REGRAS (colar no separador Rules):
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /depoimentos/{id} {
+      allow read: if resource.data.aprovado == true;
+      allow create: if request.resource.data.keys().hasOnly(['nome','texto','nota','aprovado','data'])
+        && request.resource.data.aprovado == false
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 60
+        && request.resource.data.texto is string && request.resource.data.texto.size() >= 5 && request.resource.data.texto.size() <= 500
+        && request.resource.data.nota is int && request.resource.data.nota >= 1 && request.resource.data.nota <= 5;
+      allow update, delete: if false;
+    }
+  }
+}

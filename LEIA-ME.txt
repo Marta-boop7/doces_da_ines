@@ -5,3 +5,6 @@ Não existem preços no catálogo. Tamanhos: 15, 18, 20, 22 e 25 (sem unidade in
 As fotografias são ilustrativas e vêm da internet; substitua por fotos reais dos produtos quando possível.
 As avaliações não são inventadas: a secção aguarda comentários reais.
 O link do Facebook é genérico; substitua pelo endereço exacto da página Doces da Inês.
+
+VÍDEO: video/doces-da-ines.mp4 (32 s, sem som). Para trocar, substitua o ficheiro mantendo o nome.
+LOGOTIPO: img/logo-header.png (cabeçalho).
